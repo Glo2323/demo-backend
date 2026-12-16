@@ -40,9 +40,16 @@ public class CandidateService {
 
     public Candidate updateCandidate(Long id, Candidate updatedCandidate) {
         Candidate existing = getCandidateById(id);
-        existing.setName(updatedCandidate.getName());
-        existing.setEmail(updatedCandidate.getEmail());
-        existing.setFieldOfStudy(updatedCandidate.getFieldOfStudy());
+        if(updatedCandidate.getName() != null) {
+            existing.setName(updatedCandidate.getName());
+        }
+        if(updatedCandidate.getEmail() != null) {
+            existing.setName(updatedCandidate.getName());
+        }
+        if(updatedCandidate.getFieldOfStudy() != null){
+            existing.setFieldOfStudy(updatedCandidate.getFieldOfStudy());
+        }
+
         return candidateRepository.save(existing);
     }
 
