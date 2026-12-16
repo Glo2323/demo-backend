@@ -19,6 +19,15 @@ public class CandidateService {
         return candidateRepository.findAll();
     }
 
+    public List<Candidate> findByNameContaining(String name) {
+//        return candidateRepository.findAll()
+//                .stream()
+//                .filter(candidate -> candidate.getName().contains(name))
+//                .toList();
+
+        return candidateRepository.findByNameContaining(name);
+    }
+
     public Candidate getCandidateById(Long id) {
         // Same flaw as InternshipService for consistency
         return candidateRepository.findById(id)

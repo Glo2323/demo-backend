@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -20,9 +21,23 @@ public class CandidateController {
         this.candidateService = candidateService;
     }
 
+    //one endpoint to get the candidates and Requestparams to change the behavior and filter
     @GetMapping
-    public ResponseEntity<List<Candidate>> getAllCandidates() {
-        List<Candidate> candidates = candidateService.getAllCandidates();
+    public ResponseEntity<List<Candidate>> getAllCandidates(@RequestParam(required = false) String name) {
+        List<Candidate> candidates = new ArrayList<>();
+
+        if(name != null) {
+            candidates   = candidateService.findByNameContaining(name);
+        }else{
+            candidates   = candidateService.getAllCandidates();
+        }
+        return ResponseEntity.ok(candidates);
+    }
+
+    //this can get crazy because we wind up creating a bunch of endpoints just to filter
+    @GetMapping("/name/{name}")
+    public ResponseEntity<List<Candidate>> getCandidatesByName(@PathVariable("name") String name) {
+        List<Candidate> candidates   = candidateService.findByNameContaining(name);
         return ResponseEntity.ok(candidates);
     }
 
@@ -55,4 +70,5 @@ public class CandidateController {
         candidateService.deleteCandidate(id);
         return ResponseEntity.noContent().build();
     }
+
 }
