@@ -25,6 +25,9 @@ public class InternshipService {
         return internshipRepository.findAll().stream()
                 .filter(i -> i.isPublished())
                 .collect(Collectors.toList());
+
+        //use jpa method instead of a stream,
+       // return internshipRepository.findByPublishedTrue();
     }
 
     public Internship getInternshipById(Long id) {
