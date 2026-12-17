@@ -28,6 +28,14 @@ public class CandidateService {
         return candidateRepository.findByNameContaining(name);
     }
 
+    public List<Candidate> findByFieldOfStudyContaining(String fieldOfStudy) {
+        return candidateRepository.findByFieldOfStudyContaining(fieldOfStudy);
+    }
+
+    public List<Candidate> findByNameAndFieldOfStudy(String name, String fieldOfStudy) {
+        return candidateRepository.findByNameAndFieldOfStudy(name, fieldOfStudy);
+    }
+
     public Candidate getCandidateById(Long id) {
         // Same flaw as InternshipService for consistency
         return candidateRepository.findById(id)

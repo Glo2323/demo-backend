@@ -23,12 +23,21 @@ public class CandidateController {
 
     //one endpoint to get the candidates and Requestparams to change the behavior and filter
     @GetMapping
-    public ResponseEntity<List<Candidate>> getAllCandidates(@RequestParam(required = false) String name) {
+    public ResponseEntity<List<Candidate>> getAllCandidates(@RequestParam(required = false) String name,
+                                                            @RequestParam(required = false) String fieldOfStudy) {
         List<Candidate> candidates = new ArrayList<>();
+        if (name != null && fieldOfStudy != null) {
+            candidates   = candidateService.findByNameAndFieldOfStudy(name, fieldOfStudy);
 
-        if(name != null) {
+        }
+        else if(name != null) {
             candidates   = candidateService.findByNameContaining(name);
-        }else{
+
+        }
+        else  if(fieldOfStudy != null) {
+            candidates = candidateService.findByFieldOfStudyContaining(fieldOfStudy);
+        }
+        else{
             candidates   = candidateService.getAllCandidates();
         }
         return ResponseEntity.ok(candidates);

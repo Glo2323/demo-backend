@@ -12,5 +12,7 @@ public interface CandidateRepository extends JpaRepository<Candidate, Long> {
     // No custom queries yet
     List<Candidate> findByNameContaining(String name);
 
-    List<Candidate> findByEmailContaining(String email);
+    List<Candidate> findByFieldOfStudyContaining(String fieldOfStudy);
+
+    List<Candidate> findByNameAndFieldOfStudy(String name, String fieldOfStudy);
 }
